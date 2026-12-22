@@ -9,6 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - name: Unzip if zip uploaded
+        run: for z in *.zip; do [ -f "$z" ] && unzip -q -o "$z" -d unzipped; done; true
       - name: Find project
         run: |
           f=$(find . -name settings.gradle.kts | head -1)
