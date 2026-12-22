@@ -27,6 +27,8 @@ jobs:
           unzip -q gradle.zip -d gradle-dist
       - name: Create debug signing key
         run: keytool -genkeypair -keystore "$DIR/debug.keystore" -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug"
+      - name: Skip unused Java downloader plugin
+        run: sed -i '/foojay-resolver-convention/d' "$DIR/settings.gradle.kts"
       - name: Build
         run: g=$(echo "$PWD"/gradle-dist/*/bin/gradle); cd "$DIR" && "$g" :app:assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
