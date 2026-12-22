@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   apk:
     runs-on: ubuntu-latest
@@ -31,3 +33,9 @@ jobs:
         with:
           name: RDX-APK
           path: ${{ env.DIR }}/app/build/outputs/apk/debug/*.apk
+      - name: Put APK in Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "$DIR"/app/build/outputs/apk/debug/*.apk RDX-Omega.apk
+          gh release create "v${{ github.run_number }}" RDX-Omega.apk --title "RDX Omega v${{ github.run_number }}" --notes "Debug APK" --target "${{ github.sha }}"
